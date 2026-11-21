@@ -13,7 +13,7 @@ int capacity;
 int count;
 public:
 HashTable(){};
-void insertParcel(Parcel * temp);
+bool insertParcel(Parcel * temp);
 Parcel* searchParcel(int id);
 void deleteParcel(int id);
 

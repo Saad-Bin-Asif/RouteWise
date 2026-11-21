@@ -7,26 +7,44 @@ HashTable::HashTable()
     count = 0;
     capacity = Table_size;
 }
-void HashTable::insertParcel(Parcel *temp)
+bool HashTable::insertParcel(Parcel *temp)
 {
+    if( temp ==nullptr)
+    return false;
     if (capacity == count)
     {
         cout << " HashTable is Full!";
-        return;
+        return false;
     }
     int index = (temp->trackingID % capacity);
-    while (status[index] == OCCUPIED)
+
+    // CHECKING IS DUBLICATE TRACKING ID EXIST OR NOT
+    bool isDeletedFound = false;
+    int reserveIndex = -1;
+    int visited=0;
+    while (status[index] != EMPTY&& visited<capacity)
     {
-        if(temp->trackingID==parcels[index]->trackingID){
-            cout<<" Dublicate Tracking ID! "<<endl;
-            return;
+        if (isDeletedFound == false && status[index] == DELETED)
+        {
+            reserveIndex = index;
+            isDeletedFound = true;
         }
-        
+        if (status[index] == OCCUPIED && temp->trackingID == parcels[index]->trackingID)
+        {
+            cout << " Dublicate Tracking ID! " << endl;
+            return false;
+        }
+
         index = (index + 1) % capacity;
+        visited++;
     }
+    if (isDeletedFound == true)
+        index = reserveIndex;
     parcels[index] = temp;
     status[index] = OCCUPIED;
     count++;
+    
+    return true;
 }
 Parcel *HashTable::searchParcel(int id)
 {
@@ -70,10 +88,11 @@ HashTable::~HashTable()
 {
     for (int i = 0; i < capacity; i++)
     {
-        if(status[i]==OCCUPIED&& parcels[i]!=nullptr){
+        if (status[i] == OCCUPIED && parcels[i] != nullptr)
+        {
             delete parcels[i];
-            parcels[i]=nullptr;
-            status[i]=EMPTY;
+            parcels[i] = nullptr;
+            status[i] = EMPTY;
         }
     }
 }
