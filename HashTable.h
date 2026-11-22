@@ -12,10 +12,13 @@ TableStatus status[Table_size]={EMPTY};
 int capacity;
 int count;
 public:
-HashTable(){};
+HashTable();
 bool insertParcel(Parcel * temp);
 Parcel* searchParcel(int id);
 void deleteParcel(int id);
+~HashTable();
+
+
 
 
 };

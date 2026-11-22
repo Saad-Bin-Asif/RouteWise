@@ -7,10 +7,10 @@ Customer::Customer()
     cin >> customerID;
     cin.ignore();
     cout << " Enter Customer Name : ";
-    getline(cin,customerName);
+    getline(cin, customerName);
     cout << " Enter Customer Address : ";
     cin.ignore();
-    getline(cin,customerAddress);
+    getline(cin, customerAddress);
     cout << " Enter Phone Number ";
     cin.ignore();
     getline(cin, customerPhone);
@@ -23,13 +23,46 @@ Parcel::Parcel()
     cin >> customerID;
     cout << " Enter Source : ";
     cin.ignore();
-    getline(cin,source);
+    getline(cin, source);
     cout << " Enter Destination : ";
-    cin.ignore();
-    getline(cin,destination);
+    getline(cin, destination);
     cout << " Enter Weight : ";
     cin >> weight;
-    cout << " Enter Priority : ";
-    cin >> priority;
+    bool isValid = false;
+    int choice;
+    while (!isValid)
+    {
+        cout << " Select Parcel Type : ";
+        cout << " 1. Normal " << endl;
+        cout << " 2. Urgent " << endl;
+        cout << " 3. very Urgent " << endl;
+        cout << " Enter Type(1-3) : ";
+        cin >> choice;
+        switch (choice)
+        {
+        case 1:
+        {
+            priority = 1;
+            isValid = true;
+            break;
+        }
+        case 2:
+        {
+            priority = 2;
+            isValid = true;
+            break;
+        }
+        case 3:
+        {
+            priority = 3;
+            isValid = true;
+            break;
+        }
+        default:
+        {
+            cout << " Invalid Choice! " << endl;
+        }
+        }
+    }
     deliveryStatus = false;
 }

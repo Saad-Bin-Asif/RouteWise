@@ -1,0 +1,59 @@
+#include <iostream>
+#include "Manager.h"
+using namespace std;
+int main()
+{
+    int choice;
+    Manager manager;
+    do
+    {
+        cout << "===ROUTE WISE DELIVERY SYSTEM===" << endl;
+        cout << " 1. Add Parcel " << endl;
+        cout << " 2. Dispatch Parcel " << endl;
+        cout << " 3. Cancel Parcel " << endl;
+        cout << " 4. Search Parcel " << endl;
+        cout << " 5. Exit" << endl;
+        cout << " Select (1-5) : ";
+        cin >> choice;
+        switch (choice)
+        {
+        case 1:
+        {
+            Parcel *p = new Parcel;
+            manager.addParcel(p);
+            break;
+        }
+        case 2:
+        {
+            manager.dispatchParcel();
+            break;
+        }
+        case 3:
+        {
+            int id;
+            cout << " Enter ID : ";
+            cin >> id;
+            manager.cancelParcel(id);
+            break;
+        }
+        case 4:
+        {
+            int id;
+            cout << " Enter ID : ";
+            cin >> id;
+            manager.searchParcel(id);
+            break;
+        }
+        case 5:
+        {
+            cout << " Exiting...!" << endl;
+            break;
+        }
+        default:
+        {
+            cout<<" Invalid Choice! "<<endl;
+        }
+        }
+
+    } while (choice != 5);
+}

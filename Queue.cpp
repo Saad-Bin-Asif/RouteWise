@@ -60,12 +60,25 @@ int CircularQueue::dequeue()
     return id;
 }
 
+// PRIORITY QUEUE
 PriorityQueue::PriorityQueue()
 {
     capacity = QSIZE;
     count = 0;
     orderCounter = 0;
 }
+bool PriorityQueue::isEmpty()
+{
+    return count ==0;
+}
+// IS PRIORITY QUEUE FULL
+bool PriorityQueue::isFull()
+{
+    if (count >= capacity)
+        return true;
+    return false;
+}
+// ADD PARCEL
 void PriorityQueue::enqueue(int id, int p)
 {
     if (count < capacity)
@@ -89,8 +102,9 @@ void PriorityQueue::enqueue(int id, int p)
         }
         count++;
     }
-    else{
-        cout<< " Space is Not Available!"<<endl;
+    else
+    {
+        cout << " Space is Not Available!" << endl;
     }
 }
 // CHECKS PRIORITY OF CHILD A AND ITS PARENT B IF A HAS HIGH PRIORITY THEN IT WILL RETURN TURE
@@ -98,19 +112,19 @@ bool PriorityQueue::hasHigerPriority(pQueueID a, pQueueID b)
 {
     if (a.priority != b.priority)
         return (a.priority > b.priority);
-        // IF PRIORITY IS EQUAL THEN IT WILL DECIDE ON IT'S TIME ORDER
-    return a.orderTime<b.orderTime;
+    // IF PRIORITY IS EQUAL THEN IT WILL DECIDE ON IT'S TIME ORDER
+    return a.orderTime < b.orderTime;
 }
 int PriorityQueue::dequeue()
 {
     if (count == 0)
     {
-        cout << " NO Parcels are Available! \n";
+
         return -1;
     }
     if (count == 1)
     {
-        cout << arr[0].ID << " has been dispatched\n";
+
         int id = arr[0].ID;
         count--;
         return id;
@@ -128,7 +142,7 @@ int PriorityQueue::dequeue()
         if (left < count)
         {
             // IF LEFT CHILD IS HAS HIGH PRIORITY THEN IT WILL BE SWAP BY IT'S PARENT
-            if (hasHigerPriority(arr[left],arr[largest]))
+            if (hasHigerPriority(arr[left], arr[largest]))
             {
                 largest = left;
             }
@@ -136,7 +150,7 @@ int PriorityQueue::dequeue()
         if (right < count)
         {
             // IF RIGHT CHILD HAS HIGHT PRIORIYT THEN IT WILL BE SWAP BY IT'S PARENT
-            if (hasHigerPriority(arr[right],arr[largest]))
+            if (hasHigerPriority(arr[right], arr[largest]))
             {
                 largest = right;
             }

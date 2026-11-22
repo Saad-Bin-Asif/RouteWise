@@ -7,10 +7,12 @@ HashTable::HashTable()
     count = 0;
     capacity = Table_size;
 }
+
 bool HashTable::insertParcel(Parcel *temp)
 {
-    if( temp ==nullptr)
-    return false;
+    if( temp ==nullptr){
+        cout<<" Invalid Tracking ID!"<<endl;
+    return false;}
     if (capacity == count)
     {
         cout << " HashTable is Full!";
@@ -54,13 +56,13 @@ Parcel *HashTable::searchParcel(int id)
     {
         if (status[index] == OCCUPIED && parcels[index]->trackingID == id)
         {
-            cout << " Package Found! ";
+            
             return parcels[index];
         }
         index = (index + 1) % capacity;
         visited++;
     }
-    cout << " Parcel against Tracking Id : " << id << " does not found!" << endl;
+    
     return nullptr;
 }
 void HashTable::deleteParcel(int id)
