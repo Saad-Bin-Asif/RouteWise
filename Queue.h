@@ -15,6 +15,7 @@ public:
     bool isFull();
     void enqueue(int id);
     int dequeue();
+    bool contains(int id) ;
 };
 struct pQueueID{
     int ID;
@@ -34,6 +35,7 @@ class PriorityQueue
     void enqueue(int id,int p);
     int dequeue();
     bool hasHigerPriority(pQueueID a, pQueueID b);
+    bool contains(int id)const;
 
 
 

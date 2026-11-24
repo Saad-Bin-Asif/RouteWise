@@ -59,8 +59,25 @@ int CircularQueue::dequeue()
     front = (front + 1) % capacity;
     return id;
 }
-
+bool CircularQueue::contains(int id)
+{
+    if (isEmpty() == true)
+        return false;
+    int i = front;
+    while (i != rear)
+    {
+        if (circularQueueID[i] == id)
+        {
+            return true;
+        }
+        i = (i + 1) % capacity;
+    }
+    if (circularQueueID[rear] == id)
+        return true;
+    return false;
+}
 // PRIORITY QUEUE
+
 PriorityQueue::PriorityQueue()
 {
     capacity = QSIZE;
@@ -69,7 +86,7 @@ PriorityQueue::PriorityQueue()
 }
 bool PriorityQueue::isEmpty()
 {
-    return count ==0;
+    return count == 0;
 }
 // IS PRIORITY QUEUE FULL
 bool PriorityQueue::isFull()
@@ -79,6 +96,17 @@ bool PriorityQueue::isFull()
     return false;
 }
 // ADD PARCEL
+bool PriorityQueue::contains(int id) const
+{
+    for (int i = 0; i < count; i++)
+    {
+        if (id == arr[i].ID)
+        {
+            return true;
+        }
+    }
+    return false;
+}
 void PriorityQueue::enqueue(int id, int p)
 {
     if (count < capacity)

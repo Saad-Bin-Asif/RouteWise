@@ -12,8 +12,10 @@ int main()
         cout << " 2. Dispatch Parcel " << endl;
         cout << " 3. Cancel Parcel " << endl;
         cout << " 4. Search Parcel " << endl;
-        cout << " 5. Exit" << endl;
-        cout << " Select (1-5) : ";
+        cout << " 5. View History " << endl;
+        cout << " 6. Undo" << endl;
+        cout << " 7. Exit" << endl;
+        cout << " Select (1-7) : ";
         cin >> choice;
         switch (choice)
         {
@@ -46,14 +48,26 @@ int main()
         }
         case 5:
         {
+            cout << "======== HISTORY ========" << endl;
+            manager.viewHistory();
+            break;
+        }
+        case 6:
+        {
+            manager.UndoAction();
+            break
+        }
+        case 7:
+        {
             cout << " Exiting...!" << endl;
             break;
         }
         default:
         {
-            cout<<" Invalid Choice! "<<endl;
+            cout << " Invalid Choice! " << endl;
         }
         }
 
-    } while (choice != 5);
+    } while (choice != 7);
+    return 0;
 }

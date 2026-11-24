@@ -66,3 +66,12 @@ Parcel::Parcel()
     }
     deliveryStatus = false;
 }
+// Parcel::Parcel(Parcel * p){
+//     customerID=p->customerID;
+//     deliveryStatus=p->deliveryStatus;
+//     destination=p->destination;
+//     priority=p->priority;
+//     source=p->source;
+//     trackingID=p->trackingID;
+//     weight=p->weight;
+// }
