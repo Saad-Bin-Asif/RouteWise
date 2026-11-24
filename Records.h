@@ -17,6 +17,7 @@ struct Parcel{
     int priority;
     bool deliveryStatus;
     Parcel();
+    void inputDetails();
     // Parcel(Parcel* p);
 
 };

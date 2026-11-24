@@ -15,8 +15,8 @@ Customer::Customer()
     cin.ignore();
     getline(cin, customerPhone);
 }
-Parcel::Parcel()
-{
+Parcel::Parcel(){}
+void Parcel::inputDetails(){
     cout << " Enter Tracking ID : ";
     cin >> trackingID;
     cout << " Enter Customer ID : ";
@@ -32,7 +32,7 @@ Parcel::Parcel()
     int choice;
     while (!isValid)
     {
-        cout << " Select Parcel Type : ";
+        cout << " Select Parcel Type : "<<endl;
         cout << " 1. Normal " << endl;
         cout << " 2. Urgent " << endl;
         cout << " 3. very Urgent " << endl;

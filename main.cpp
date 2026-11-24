@@ -1,4 +1,5 @@
 #include <iostream>
+#include<cstdlib>
 #include "Manager.h"
 using namespace std;
 int main()
@@ -7,6 +8,8 @@ int main()
     Manager manager;
     do
     {
+        system("clear");
+        
         cout << "===ROUTE WISE DELIVERY SYSTEM===" << endl;
         cout << " 1. Add Parcel " << endl;
         cout << " 2. Dispatch Parcel " << endl;
@@ -17,11 +20,13 @@ int main()
         cout << " 7. Exit" << endl;
         cout << " Select (1-7) : ";
         cin >> choice;
+        system("clear");
         switch (choice)
         {
         case 1:
         {
             Parcel *p = new Parcel;
+            p->inputDetails();
             manager.addParcel(p);
             break;
         }
@@ -55,7 +60,7 @@ int main()
         case 6:
         {
             manager.UndoAction();
-            break
+            break;
         }
         case 7:
         {
