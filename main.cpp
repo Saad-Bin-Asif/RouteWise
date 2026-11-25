@@ -8,8 +8,9 @@ int main()
     Manager manager;
     do
     {
-        system("clear");
         
+        
+        system("clear");
         cout << "===ROUTE WISE DELIVERY SYSTEM===" << endl;
         cout << " 1. Add Parcel " << endl;
         cout << " 2. Dispatch Parcel " << endl;
@@ -19,6 +20,7 @@ int main()
         cout << " 6. Undo" << endl;
         cout << " 7. Exit" << endl;
         cout << " Select (1-7) : ";
+       
         cin >> choice;
         system("clear");
         switch (choice)
@@ -28,11 +30,13 @@ int main()
             Parcel *p = new Parcel;
             p->inputDetails();
             manager.addParcel(p);
+            system("read -p \"Press Enter to continue...\" dummy");
             break;
         }
         case 2:
         {
             manager.dispatchParcel();
+            system("read -p \"Press Enter to continue...\" dummy");
             break;
         }
         case 3:
@@ -41,6 +45,7 @@ int main()
             cout << " Enter ID : ";
             cin >> id;
             manager.cancelParcel(id);
+           system("read -p \"Press Enter to continue...\" dummy");
             break;
         }
         case 4:
@@ -49,27 +54,32 @@ int main()
             cout << " Enter ID : ";
             cin >> id;
             manager.searchParcel(id);
+           system("read -p \"Press Enter to continue...\" dummy");
             break;
         }
         case 5:
         {
             cout << "======== HISTORY ========" << endl;
             manager.viewHistory();
+           system("read -p \"Press Enter to continue...\" dummy");
             break;
         }
         case 6:
         {
             manager.UndoAction();
+            system("read -p \"Press Enter to continue...\" dummy");
             break;
         }
         case 7:
         {
             cout << " Exiting...!" << endl;
+           system("read -p \"Press Enter to continue...\" dummy");
             break;
         }
         default:
         {
             cout << " Invalid Choice! " << endl;
+           system("read -p \"Press Enter to continue...\" dummy");
         }
         }
 
