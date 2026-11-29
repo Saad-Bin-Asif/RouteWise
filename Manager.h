@@ -7,6 +7,7 @@
 #include "ParcelSearchTrees.h"
 #include <string>
 #include "CityNetwork.h"
+#include "NetworkExploration.h"
 class Manager
 {
     HashTable table;
@@ -31,4 +32,8 @@ public:
     void addCityLocation(const string &name);
     void addCityRoad(const string &src, const string &dest, int weight, bool bidirectional = true);
     void displayCityNetwork() const;
+    // ==== MODULE 6: NETWORK EXPLORATION ====
+    void bfsTraversal(const string &startLocation) const;
+    void dfsTraversal(const string &startLocation) const;
+    void checkDestinationReachable(const string &src, const string &dest) const;
 };

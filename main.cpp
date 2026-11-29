@@ -24,8 +24,12 @@ int main()
         cout << " 10. Add City Location " << endl;
         cout << " 11. Add City Road " << endl;
         cout << " 12. Display City Network " << endl;
-        cout << " 13. Exit" << endl;
-        cout << " Select (1-13) : ";
+        cout << " 13. BFS Network Traversal " << endl;
+        cout << " 14. DFS Network Traversal " << endl;
+        cout << " 15. Check Destination Reachability " << endl;
+        cout << " 16. Exit" << endl;
+        cout << " Select (1-16) : ";
+      
 
         cin >> choice;
         system("clear");
@@ -130,6 +134,38 @@ int main()
             break;
         }
         case 13:
+        {
+            string startLoc;
+            cin.ignore();
+            cout << " Enter Starting Location for BFS : ";
+            getline(cin, startLoc);
+            manager.bfsTraversal(startLoc);
+            system("read -p \"Press Enter to continue...\" dummy");
+            break;
+        }
+        case 14:
+        {
+            string startLoc;
+            cin.ignore();
+            cout << " Enter Starting Location for DFS : ";
+            getline(cin, startLoc);
+            manager.dfsTraversal(startLoc);
+            system("read -p \"Press Enter to continue...\" dummy");
+            break;
+        }
+        case 15:
+        {
+            string src, dest;
+            cin.ignore();
+            cout << " Enter Source Location : ";
+            getline(cin, src);
+            cout << " Enter Destination Location : ";
+            getline(cin, dest);
+            manager.checkDestinationReachable(src, dest);
+            system("read -p \"Press Enter to continue...\" dummy");
+            break;
+        }
+        case 16:
         {
             cout << " Exiting...!" << endl;
             system("read -p \"Press Enter to continue...\" dummy");

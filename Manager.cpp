@@ -276,3 +276,18 @@ void Manager::displayCityNetwork() const
 {
     network.displayNetwork();
 }
+// ==== MODULE 6: NETWORK EXPLORATION ====
+void Manager::bfsTraversal(const string &startLocation) const
+{
+    NetworkExploration::BFS(network, startLocation);
+}
+
+void Manager::dfsTraversal(const string &startLocation) const
+{
+    NetworkExploration::DFS(network, startLocation);
+}
+
+void Manager::checkDestinationReachable(const string &src, const string &dest) const
+{
+    NetworkExploration::checkReachability(network, src, dest);
+}
