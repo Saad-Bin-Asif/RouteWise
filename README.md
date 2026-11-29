@@ -6,7 +6,7 @@
 [![Language](https://img.shields.io/badge/Language-C%2B%2B11-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](https://isocpp.org/)
 [![Course](https://img.shields.io/badge/Course-CL2001%20Data%20Structures-2EA44F?style=for-the-badge)](https://www.nu.edu.pk/)
 [![STL Free](https://img.shields.io/badge/STL%20Containers-0%25%20(100%25%20Custom)-DC3545?style=for-the-badge)](#)
-[![Status](https://img.shields.io/badge/Build-Work-In-Progress-success?style=for-the-badge)](#)
+[![Status](https://img.shields.io/badge/Build-Work_In_Progress-success?style=for-the-badge)](#)
 
 *An integrated, zero-STL console-based courier logistics and urban route-optimization engine built from scratch using custom linear, hierarchical, hash-based, and graph data structures.*
 
