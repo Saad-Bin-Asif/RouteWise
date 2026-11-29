@@ -1,6 +1,91 @@
 #include "Manager.h"
 #include <iostream>
+#include <stdexcept>
+#include "InputHelper.h"
 using namespace std;
+// ==== MODULE 1: REGISTER CUSTOMER ====
+// EACH FIELD IS ASKED AGAIN UNTIL THE USER ENTERS A VALID VALUE
+void Manager::registerCustomer()
+{
+    Customer c;
+    try
+    {
+        cout << "=== REGISTER CUSTOMER ===" << endl;
+
+        // CUSTOMER ID: POSITIVE NUMBER AND NOT ALREADY USED
+        bool valid = false;
+        while (!valid)
+        {
+            try
+            {
+                c.customerID = readPositiveInteger(" Enter Customer ID : ");
+                if (customers.searchCustomer(c.customerID) != nullptr)
+                    throw invalid_argument("Customer ID already exists.");
+                valid = true;
+            }
+            catch (const logic_error &e)
+            {
+                cout << " Error: " << e.what() << " Try again." << endl;
+            }
+        }
+
+        // CUSTOMER NAME
+        valid = false;
+        while (!valid)
+        {
+            try
+            {
+                c.customerName = readName(" Enter Customer Name : ");
+                valid = true;
+            }
+            catch (const logic_error &e)
+            {
+                cout << " Error: " << e.what() << " Try again." << endl;
+            }
+        }
+
+        // PHONE NUMBER
+        valid = false;
+        while (!valid)
+        {
+            try
+            {
+                c.customerPhone = readPhone(" Enter Phone Number : ");
+                valid = true;
+            }
+            catch (const logic_error &e)
+            {
+                cout << " Error: " << e.what() << " Try again." << endl;
+            }
+        }
+
+        // ADDRESS
+        valid = false;
+        while (!valid)
+        {
+            try
+            {
+                c.customerAddress = readAddress(" Enter Customer Address : ");
+                valid = true;
+            }
+            catch (const logic_error &e)
+            {
+                cout << " Error: " << e.what() << " Try again." << endl;
+            }
+        }
+
+        customers.addCustomer(c);
+        cout << " Customer (ID : " << c.customerID << ") registered successfully!" << endl;
+    }
+    catch (const ios_base::failure &)
+    {
+        cout << "\n Input stream closed. Registration cancelled." << endl;
+    }
+    catch (const exception &e)
+    {
+        cout << " Registration failed: " << e.what() << endl;
+    }
+}
 void Manager::addParcel(Parcel *p)
 {
     if (network.getLocationCount() > 0)

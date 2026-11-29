@@ -17,7 +17,7 @@ struct Parcel{
     int priority;
     bool deliveryStatus;
     Parcel();
-    void inputDetails();
+    bool inputDetails(); // returns false if input was cancelled (stream closed)
     // Parcel(Parcel* p);
 
 };

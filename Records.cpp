@@ -1,70 +1,116 @@
 #include "Records.h"
 #include <iostream>
+#include <stdexcept>
+#include "InputHelper.h"
 using namespace std;
 Customer::Customer()
 {
-    cout << " Enter Customer ID : ";
-    cin >> customerID;
-    cin.ignore();
-    cout << " Enter Customer Name : ";
-    getline(cin, customerName);
-    cout << " Enter Customer Address : ";
-    cin.ignore();
-    getline(cin, customerAddress);
-    cout << " Enter Phone Number ";
-    cin.ignore();
-    getline(cin, customerPhone);
+    customerID = 0;
 }
 Parcel::Parcel(){}
-void Parcel::inputDetails(){
-    cout << " Enter Tracking ID : ";
-    cin >> trackingID;
-    cout << " Enter Customer ID : ";
-    cin >> customerID;
-    cout << " Enter Source : ";
-    cin.ignore();
-    getline(cin, source);
-    cout << " Enter Destination : ";
-    getline(cin, destination);
-    cout << " Enter Weight : ";
-    cin >> weight;
-    bool isValid = false;
-    int choice;
-    while (!isValid)
+bool Parcel::inputDetails()
+{
+    try
     {
-        cout << " Select Parcel Type : "<<endl;
+        // TRACKING ID
+        while (true)
+        {
+            try
+            {
+                trackingID = readPositiveInteger(" Enter Tracking ID : ");
+                break;
+            }
+            catch (const logic_error &e)
+            {
+                cout << " Error: " << e.what() << " Try again." << endl;
+            }
+        }
+
+        // CUSTOMER ID
+        while (true)
+        {
+            try
+            {
+                customerID = readPositiveInteger(" Enter Customer ID : ");
+                break;
+            }
+            catch (const logic_error &e)
+            {
+                cout << " Error: " << e.what() << " Try again." << endl;
+            }
+        }
+
+        // SOURCE
+        while (true)
+        {
+            try
+            {
+                source = readText(" Enter Source : ", 2, 50);
+                break;
+            }
+            catch (const logic_error &e)
+            {
+                cout << " Error: " << e.what() << " Try again." << endl;
+            }
+        }
+
+        // DESTINATION
+        while (true)
+        {
+            try
+            {
+                destination = readText(" Enter Destination : ", 2, 50);
+                break;
+            }
+            catch (const logic_error &e)
+            {
+                cout << " Error: " << e.what() << " Try again." << endl;
+            }
+        }
+
+        // WEIGHT
+        while (true)
+        {
+            try
+            {
+                weight = readPositiveFloat(" Enter Weight : ");
+                break;
+            }
+            catch (const logic_error &e)
+            {
+                cout << " Error: " << e.what() << " Try again." << endl;
+            }
+        }
+
+        // PARCEL TYPE (1-3)
+        cout << " Select Parcel Type : " << endl;
         cout << " 1. Normal " << endl;
         cout << " 2. Urgent " << endl;
-        cout << " 3. very Urgent " << endl;
-        cout << " Enter Type(1-3) : ";
-        cin >> choice;
-        switch (choice)
+        cout << " 3. Very Urgent " << endl;
+        while (true)
         {
-        case 1:
-        {
-            priority = 1;
-            isValid = true;
-            break;
+            try
+            {
+                int choice = readInteger(" Enter Type(1-3) : ");
+                if (choice < 1 || choice > 3)
+                    throw invalid_argument("Parcel type must be 1, 2 or 3.");
+                priority = choice;
+                break;
+            }
+            catch (const logic_error &e)
+            {
+                cout << " Error: " << e.what() << " Try again." << endl;
+            }
         }
-        case 2:
-        {
-            priority = 2;
-            isValid = true;
-            break;
-        }
-        case 3:
-        {
-            priority = 3;
-            isValid = true;
-            break;
-        }
-        default:
-        {
-            cout << " Invalid Choice! " << endl;
-        }
-        }
+
+        deliveryStatus = false;
+        return true;
     }
-    deliveryStatus = false;
+    catch (const ios_base::failure &)
+    {
+        cout << "\n Input stream closed. Parcel entry cancelled." << endl;
+        return false;
+    }
 }
 // Parcel::Parcel(Parcel * p){
 //     customerID=p->customerID;

@@ -1,6 +1,7 @@
 #include <iostream>
 #include <cstdlib>
 #include <string>
+#include <limits>
 #include "Manager.h"
 using namespace std;
 
@@ -29,19 +30,32 @@ int main()
         cout << " 15. Check Destination Reachability " << endl;
         cout << " 16. Find Shortest Delivery Route " << endl;
         cout << " 17. Optimize Delivery Network (MST) " << endl;
-        cout << " 18. Exit" << endl;
-        cout << " Select (1-18) : ";
+        cout << " 18. Register Customer " << endl;
+        cout << " 19. Exit" << endl;
+        cout << " Select (1-19) : ";
       
 
-        cin >> choice;
+        // WRONG INPUT (LETTERS ETC.) IS HANDLED SO THE MENU DOES NOT LOOP FOREVER
+        if (!(cin >> choice))
+        {
+            if (cin.eof()) // INPUT CLOSED, SO EXIT THE PROGRAM
+                break;
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            choice = 0;
+        }
         system("clear");
         switch (choice)
         {
         case 1:
         {
+            // REMOVE THE LEFT-OVER ENTER KEY FROM THE MENU CHOICE
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
             Parcel *p = new Parcel;
-            p->inputDetails();
-            manager.addParcel(p);
+            if (p->inputDetails())
+                manager.addParcel(p);
+            else
+                delete p;
             system("read -p \"Press Enter to continue...\" dummy");
             break;
         }
@@ -187,6 +201,14 @@ int main()
         }
         case 18:
         {
+            // REMOVE THE LEFT-OVER ENTER KEY FROM THE MENU CHOICE
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            manager.registerCustomer();
+            system("read -p \"Press Enter to continue...\" dummy");
+            break;
+        }
+        case 19:
+        {
             cout << " Exiting...!" << endl;
             system("read -p \"Press Enter to continue...\" dummy");
             break;
@@ -198,6 +220,6 @@ int main()
         }
         }
 
-    } while (choice != 18);
+    } while (choice != 19);
     return 0;
 }

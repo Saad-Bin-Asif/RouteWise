@@ -7,6 +7,7 @@
 #include "ParcelSearchTrees.h"
 #include <string>
 #include "CityNetwork.h"
+#include "CustomerList.h"
 #include "NetworkExploration.h"
 #include "ShortestRoute.h"
 #include "NetworkOptimizer.h"
@@ -20,8 +21,10 @@ class Manager
     AVLTree avl;
     Stack stack;
     CityNetwork network;
+    CustomerList customers;
 
 public:
+    void registerCustomer();
     void addParcel(Parcel *p);
     void dispatchParcel();
     void cancelParcel(int id);
