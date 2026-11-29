@@ -3,6 +3,15 @@
 using namespace std;
 void Manager::addParcel(Parcel *p)
 {
+    if (network.getLocationCount() > 0)
+{
+    if (network.getIndex(p->source) == -1 || network.getIndex(p->destination) == -1)
+    {
+        cout << " Invalid Source or Destination! Add locations to City Network first." << endl;
+        delete p;
+        return;
+    }
+}
     if (p->priority == 1)
     {
         if (normal.isFull() == true)
@@ -252,4 +261,18 @@ void Manager::compareBSTandAVL(){
     avl.displayVisual();
     cout<<" ====BST TREE====="<<endl;
     bst.displayVisual();
+}
+
+//     ====CITY NETWORK====
+void Manager::addCityLocation(const string &name)
+{
+    network.addLocation(name);
+}
+void Manager::addCityRoad(const string &src, const string &dest, int weight, bool bidirectional)
+{
+    network.addRoad(src, dest, weight, bidirectional);
+}
+void Manager::displayCityNetwork() const
+{
+    network.displayNetwork();
 }
