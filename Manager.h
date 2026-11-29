@@ -8,6 +8,7 @@
 #include <string>
 #include "CityNetwork.h"
 #include "NetworkExploration.h"
+#include "ShortestRoute.h"
 class Manager
 {
     HashTable table;
@@ -36,4 +37,6 @@ public:
     void bfsTraversal(const string &startLocation) const;
     void dfsTraversal(const string &startLocation) const;
     void checkDestinationReachable(const string &src, const string &dest) const;
+    // ==== MODULE 7: SHORTEST ROUTE ====
+    void findShortestRoute(const string &src, const string &dest) const;
 };

@@ -291,3 +291,8 @@ void Manager::checkDestinationReachable(const string &src, const string &dest) c
 {
     NetworkExploration::checkReachability(network, src, dest);
 }
+// ==== MODULE 7: SHORTEST ROUTE ====
+void Manager::findShortestRoute(const string &src, const string &dest) const
+{
+    ShortestRoute::findShortestPath(network, src, dest);
+}
