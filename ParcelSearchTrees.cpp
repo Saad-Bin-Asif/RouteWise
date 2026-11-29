@@ -35,6 +35,16 @@ int BSTTree::getHeight()
 {
     return BSTNode::height(this->root);
 }
+// ==== BST VISUAL ====
+void BSTTree::displayVisual()
+{
+    if (root == nullptr)
+    {
+        cout << " (Empty BST)" << endl;
+        return;
+    }
+    BSTNode::printVisual(this->root, 0);
+}
 void BSTTree::removeID(int id)
 {
     this->root = BSTNode::deleteNode(this->root, id);
@@ -173,6 +183,18 @@ int BSTNode::height(BSTNode *root)
     }
     return 1 + max(height(root->left), height(root->right));
 }
+void BSTNode::printVisual(BSTNode *root, int space)
+{
+    if (root == nullptr)
+        return;
+    space += 5;
+    printVisual(root->right, space);
+    cout << endl;
+    for (int i = 5; i < space; i++)
+        cout << " ";
+    cout << root->trackingID << endl;
+    printVisual(root->left, space);
+}
 //                      ==========AVL TREE==========
 AVLTree::AVLTree()
 {
@@ -208,6 +230,16 @@ int AVLTree::getHeight()
 void AVLTree::removeID(int id)
 {
     root = AVLNode::deleteNode(this->root, id);
+}
+// ==== AVL VISUAL ====
+void AVLTree::displayVisual()
+{
+    if (root == nullptr)
+    {
+        cout << " (Empty AVL)" << endl;
+        return;
+    }
+    AVLNode::printVisual(this->root, 0);
 }
 
 //                             ---AVL NODE---
@@ -396,4 +428,16 @@ AVLNode *AVLNode::deleteNode(AVLNode *root, int id)
         root = RR(root);
 
     return root;
+}
+void AVLNode::printVisual(AVLNode *root, int space)
+{
+    if (root == nullptr)
+        return;
+    space += 5;
+    printVisual(root->right, space);
+    cout << endl;
+    for (int i = 5; i < space; i++)
+        cout << " ";
+    cout << root->trackingID << endl;
+    printVisual(root->left, space);
 }

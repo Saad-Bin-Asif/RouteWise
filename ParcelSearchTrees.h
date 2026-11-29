@@ -16,6 +16,7 @@ public:
     static BSTNode *Delete(BSTNode *root);
     static int height(BSTNode *root);
     static BSTNode *deleteNode(BSTNode *root, int id);
+    static void printVisual(BSTNode *root, int space);
 };
 // BST TREE
 class BSTTree
@@ -29,6 +30,7 @@ public:
     void InOrderTraversal();
     int getHeight();
     void removeID(int id);
+    void displayVisual();
 
     ~BSTTree();
 };
@@ -42,6 +44,7 @@ class AVLNode
 
 public:
     AVLNode(int id);
+    static void printVisual(AVLNode *root, int space);
     static AVLNode *RR(AVLNode *root);
     static AVLNode *LL(AVLNode *root);
     static AVLNode *RL(AVLNode *root);
@@ -66,5 +69,6 @@ public:
     void InOrderTraversal();
     int getHeight();
     void removeID(int id);
+    void displayVisual();
     ~AVLTree();
 };

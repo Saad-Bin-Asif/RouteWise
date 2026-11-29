@@ -19,7 +19,9 @@ void Manager::addParcel(Parcel *p)
                 return;
             }
             normal.enqueue(p->trackingID);
-            stack.push(*p, ADD); // pushes its copy in stack for undo
+            bst.insertTrackingID(p->trackingID); // ADD TRACKING ID IN BST TREE
+            avl.insertTrackingID(p->trackingID); // ADD TRACKING ID IN AVL TREE
+            stack.push(*p, ADD);                 // pushes its copy in stack for undo
             cout << " Parcel of Tracking ID : " << p->trackingID << " is Added!" << endl;
         }
     }
@@ -37,7 +39,9 @@ void Manager::addParcel(Parcel *p)
             return;
         }
         urgent.enqueue(p->trackingID, p->priority);
-        stack.push(*p, ADD); // pushes its copy in stack for undo
+        bst.insertTrackingID(p->trackingID); // ADD TRACKING ID IN BST TREE
+        avl.insertTrackingID(p->trackingID); // ADD TRACKING ID IN AVL TREE
+        stack.push(*p, ADD);                 // pushes its copy in stack for undo
         cout << " Parcel of Tracking ID : " << p->trackingID << " is Added!" << endl;
     }
 }
@@ -76,6 +80,9 @@ void Manager::cancelParcel(int id)
     {
         stack.push(*p, CANCEL); // PUSHED DELETING OBJECT ON STACK FOR UNDO
         table.deleteParcel(id);
+        bst.removeID(id);
+        avl.removeID(id);
+
 
         cout << " Cancelled successfully!" << endl;
     }
@@ -133,6 +140,8 @@ void Manager::UndoAction()
     {
         int id = pData->parcel.trackingID;
         table.deleteParcel(id);
+        bst.removeID(id); // DELETE FROM BST
+        avl.removeID(id); // DELETE FROM AVL
         cout << " Add action is Undo" << endl;
     }
     // CHANGE DISPATCH BACK TO UN-DISPATCH
@@ -163,19 +172,20 @@ void Manager::UndoAction()
     {
         Parcel *p = new Parcel(pData->parcel);
         table.insertParcel(p);
-        // CHECKS DOES QUEUE CONTAINS THIS ID OR NOT
-       
-            if (p->priority == 1)
-            {
-                if(normal.contains(p->trackingID)==false)
+        bst.insertTrackingID(p->trackingID); // INSERT BACK IN BST
+        avl.insertTrackingID(p->trackingID); // INSERT BACK IN AVL
+                                             // CHECKS DOES QUEUE CONTAINS THIS ID OR NOT
+        if (p->priority == 1)
+        {
+            if (normal.contains(p->trackingID) == false)
                 normal.enqueue(p->trackingID);
-            }
-            else
-            {
-                if(urgent.contains(p->trackingID)==false)
+        }
+        else
+        {
+            if (urgent.contains(p->trackingID) == false)
                 urgent.enqueue(p->trackingID, p->priority);
-            }
-        
+        }
+
         cout << " Deleted Parcel is Added back to Hastable " << endl;
     }
 
@@ -187,4 +197,59 @@ void Manager::viewHistory() const
     {
         cout << " No History is Availale";
     };
+}
+void Manager::displayParcelRecords()
+{
+    cout << "===Parcel Record===\n";
+    avl.InOrderTraversal();
+    cout << endl;
+}
+void Manager::searchInTrees()
+{
+    int choice;
+    int id;
+
+    do
+    {
+        system("read -p \"Press Enter to continue...\" dummy");
+        system("clear");
+        cout << "1. Search in BST \n";
+        cout << "2. Search in AVL \n";
+        cout << "3. Exit\n";
+        cout << "Select (1-2) : ";
+        cin >> choice;
+        switch (choice)
+        {
+        case 1:
+        {
+            cout << " Enter Tracking ID : ";
+            cin >> id;
+            bst.searchTrackingID(id);
+            break;
+        }
+        case 2:
+        {
+            cout << " Enter Tracking ID : ";
+            cin >> id;
+            avl.searchTrackingID(id);
+            break;
+        }
+        case 3:
+        {
+            cout << " Exiting....\n";
+        }
+        default:
+        {
+            cout << " Invalid Choice!...\n";
+        }
+        }
+    } while (choice != 3);
+}
+void Manager::compareBSTandAVL(){
+    cout<<" Height of BST Tree : "<<bst.getHeight();
+    cout<< " Height of AVL Tree : "<<avl.getHeight();
+    cout<<" =====AVL TREE====="<<endl;
+    avl.displayVisual();
+    cout<<" ====BST TREE====="<<endl;
+    bst.displayVisual();
 }

@@ -1,5 +1,5 @@
 #include <iostream>
-#include<cstdlib>
+#include <cstdlib>
 #include "Manager.h"
 using namespace std;
 int main()
@@ -8,8 +8,7 @@ int main()
     Manager manager;
     do
     {
-        
-        
+
         system("clear");
         cout << "===ROUTE WISE DELIVERY SYSTEM===" << endl;
         cout << " 1. Add Parcel " << endl;
@@ -18,9 +17,12 @@ int main()
         cout << " 4. Search Parcel " << endl;
         cout << " 5. View History " << endl;
         cout << " 6. Undo" << endl;
-        cout << " 7. Exit" << endl;
-        cout << " Select (1-7) : ";
-       
+        cout << " 7. Display Parcel Records " << endl;
+        cout << " 8. Search Parcel (In Tree)" << endl;
+        cout << " 9. Compare BST and AVL " << endl;
+        cout << " 10. Exit" << endl;
+        cout << " Select (1-10) : ";
+
         cin >> choice;
         system("clear");
         switch (choice)
@@ -45,7 +47,7 @@ int main()
             cout << " Enter ID : ";
             cin >> id;
             manager.cancelParcel(id);
-           system("read -p \"Press Enter to continue...\" dummy");
+            system("read -p \"Press Enter to continue...\" dummy");
             break;
         }
         case 4:
@@ -54,14 +56,14 @@ int main()
             cout << " Enter ID : ";
             cin >> id;
             manager.searchParcel(id);
-           system("read -p \"Press Enter to continue...\" dummy");
+            system("read -p \"Press Enter to continue...\" dummy");
             break;
         }
         case 5:
         {
             cout << "======== HISTORY ========" << endl;
             manager.viewHistory();
-           system("read -p \"Press Enter to continue...\" dummy");
+            system("read -p \"Press Enter to continue...\" dummy");
             break;
         }
         case 6:
@@ -72,17 +74,35 @@ int main()
         }
         case 7:
         {
+            manager.displayParcelRecords();
+            system("read -p \"Press Enter to continue...\" dummy");
+            break;
+        }
+        case 8:
+        {
+            manager.searchInTrees();
+            system("read -p \"Press Enter to continue...\" dummy");
+            break;
+        }
+        case 9:
+        {
+            manager.compareBSTandAVL();
+            system("read -p \"Press Enter to continue...\" dummy");
+            break;
+        }
+        case 10:
+        {
             cout << " Exiting...!" << endl;
-           system("read -p \"Press Enter to continue...\" dummy");
+            system("read -p \"Press Enter to continue...\" dummy");
             break;
         }
         default:
         {
             cout << " Invalid Choice! " << endl;
-           system("read -p \"Press Enter to continue...\" dummy");
+            system("read -p \"Press Enter to continue...\" dummy");
         }
         }
 
-    } while (choice != 7);
+    } while (choice != 10);
     return 0;
 }
