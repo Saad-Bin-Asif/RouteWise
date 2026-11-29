@@ -28,8 +28,9 @@ int main()
         cout << " 14. DFS Network Traversal " << endl;
         cout << " 15. Check Destination Reachability " << endl;
         cout << " 16. Find Shortest Delivery Route " << endl;
-        cout << " 17. Exit" << endl;
-        cout << " Select (1-17) : ";
+        cout << " 17. Optimize Delivery Network (MST) " << endl;
+        cout << " 18. Exit" << endl;
+        cout << " Select (1-18) : ";
       
 
         cin >> choice;
@@ -180,6 +181,12 @@ int main()
         }
         case 17:
         {
+            manager.optimizeNetworkMST();
+            system("read -p \"Press Enter to continue...\" dummy");
+            break;
+        }
+        case 18:
+        {
             cout << " Exiting...!" << endl;
             system("read -p \"Press Enter to continue...\" dummy");
             break;
@@ -191,6 +198,6 @@ int main()
         }
         }
 
-    } while (choice != 17);
+    } while (choice != 18);
     return 0;
 }
