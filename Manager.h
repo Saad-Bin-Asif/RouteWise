@@ -9,6 +9,7 @@
 #include "CityNetwork.h"
 #include "NetworkExploration.h"
 #include "ShortestRoute.h"
+#include "NetworkOptimizer.h"
 class Manager
 {
     HashTable table;
@@ -39,4 +40,6 @@ public:
     void checkDestinationReachable(const string &src, const string &dest) const;
     // ==== MODULE 7: SHORTEST ROUTE ====
     void findShortestRoute(const string &src, const string &dest) const;
+    // ==== MODULE 8: MINIMUM SPANNING TREE ====
+    void optimizeNetworkMST() const;
 };

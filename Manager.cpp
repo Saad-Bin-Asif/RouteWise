@@ -296,3 +296,8 @@ void Manager::findShortestRoute(const string &src, const string &dest) const
 {
     ShortestRoute::findShortestPath(network, src, dest);
 }
+// ==== MODULE 8: MINIMUM SPANNING TREE ====
+void Manager::optimizeNetworkMST() const
+{
+    NetworkOptimizer::buildMinimumSpanningTree(network);
+}
