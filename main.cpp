@@ -1,14 +1,15 @@
 #include <iostream>
 #include <cstdlib>
+#include <string>
 #include "Manager.h"
 using namespace std;
+
 int main()
 {
     int choice;
     Manager manager;
     do
     {
-
         system("clear");
         cout << "===ROUTE WISE DELIVERY SYSTEM===" << endl;
         cout << " 1. Add Parcel " << endl;
@@ -20,8 +21,11 @@ int main()
         cout << " 7. Display Parcel Records " << endl;
         cout << " 8. Search Parcel (In Tree)" << endl;
         cout << " 9. Compare BST and AVL " << endl;
-        cout << " 10. Exit" << endl;
-        cout << " Select (1-10) : ";
+        cout << " 10. Add City Location " << endl;
+        cout << " 11. Add City Road " << endl;
+        cout << " 12. Display City Network " << endl;
+        cout << " 13. Exit" << endl;
+        cout << " Select (1-13) : ";
 
         cin >> choice;
         system("clear");
@@ -92,6 +96,41 @@ int main()
         }
         case 10:
         {
+            string locName;
+            cout << " Enter Location Name : ";
+            cin.ignore();
+            getline(cin, locName);
+            manager.addCityLocation(locName);
+            system("read -p \"Press Enter to continue...\" dummy");
+            break;
+        }
+        case 11:
+        {
+            string src, dest;
+            int weight;
+            char twoWay;
+            cin.ignore();
+            cout << " Enter Source Location : ";
+            getline(cin, src);
+            cout << " Enter Destination Location : ";
+            getline(cin, dest);
+            cout << " Enter Distance / Weight (km) : ";
+            cin >> weight;
+            cout << " Is Road Two-Way? (y/n) : ";
+            cin >> twoWay;
+            bool bidirectional = (twoWay == 'y' || twoWay == 'Y');
+            manager.addCityRoad(src, dest, weight, bidirectional);
+            system("read -p \"Press Enter to continue...\" dummy");
+            break;
+        }
+        case 12:
+        {
+            manager.displayCityNetwork();
+            system("read -p \"Press Enter to continue...\" dummy");
+            break;
+        }
+        case 13:
+        {
             cout << " Exiting...!" << endl;
             system("read -p \"Press Enter to continue...\" dummy");
             break;
@@ -103,6 +142,6 @@ int main()
         }
         }
 
-    } while (choice != 10);
+    } while (choice != 13);
     return 0;
 }
