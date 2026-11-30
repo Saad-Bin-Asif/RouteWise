@@ -147,16 +147,16 @@ Let N = total parcels, V = number of city locations (vertices), and E = number o
 
 | Feature | Preview |
 | :--- | :--- |
-| **Main Menu & Parcel Registration** | ![Main Menu](screenshots/01_main_menu.png) |
-| **Priority Dispatch & Undo Stack** | ![Dispatch & Undo](screenshots/02_dispatch_undo.png) |
-| **BST vs. AVL Height Comparison** | ![BST vs AVL](screenshots/03_bst_avl_comparison.png) |
-| **BFS & DFS Network Traversal** | ![BFS & DFS](screenshots/04_bfs_dfs_traversal.png) |
-| **Dijkstra's Shortest Delivery Route** | ![Shortest Route](screenshots/05_shortest_route.png) |
-| **Prim's MST Network Optimization** | ![Prim MST](screenshots/06_mst_optimization.png) |
+| **Main Menu & Parcel Registration** | ![Main Menu](screenshots/01.png) |
+| **Priority Dispatch & Undo Stack** | ![Dispatch & Undo](screenshots/02.png) |
+| **BST vs. AVL Height Comparison** | ![BST vs AVL](screenshots/03.png) |
+| **BFS & DFS Network Traversal** | ![BFS & DFS](screenshots/04.png) |
+| **Dijkstra's Shortest Delivery Route** | ![Shortest Route](screenshots/05.png) |
+| **Prim's MST Network Optimization** | ![Prim MST](screenshots/06.png) |
 
 ---
 
 ## 👥 Contributors
 
-* **CL2001 — Data Structures Lab Semester Project**
-* National University of Computer and Emerging Sciences (FAST-NUCES)
+* **Muhammad Umer Bajwa**
+* **Ahmad Hassan Rai**
