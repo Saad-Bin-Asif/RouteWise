@@ -86,17 +86,35 @@ void Manager::registerCustomer()
         cout << " Registration failed: " << e.what() << endl;
     }
 }
+bool Manager::isTrackingIDExists(int id)
+{
+    return table.searchParcel(id) != nullptr;
+}
 void Manager::addParcel(Parcel *p)
 {
-    if (network.getLocationCount() > 0)
-{
+    if (customers.searchCustomer(p->customerID) == nullptr)
+    {
+        cout << " Customer ID " << p->customerID << " is not registered! Register customer first." << endl;
+        delete p;
+        return;
+    }
+    if (network.getLocationCount() < 2)
+    {
+        cout << " City Network has fewer than 2 locations! Add locations and roads first." << endl;
+        delete p;
+        return;
+    }
     if (network.getIndex(p->source) == -1 || network.getIndex(p->destination) == -1)
     {
         cout << " Invalid Source or Destination! Add locations to City Network first." << endl;
         delete p;
         return;
     }
-}
+    if (!NetworkExploration::checkReachability(network, p->source, p->destination))
+    {
+        delete p;
+        return;
+    }
     if (p->priority == 1)
     {
         if (normal.isFull() == true)
@@ -176,6 +194,10 @@ void Manager::cancelParcel(int id)
         table.deleteParcel(id);
         bst.removeID(id);
         avl.removeID(id);
+        if (p->priority == 1)
+            normal.remove(id);
+        else
+            urgent.remove(id);
 
 
         cout << " Cancelled successfully!" << endl;
@@ -289,8 +311,8 @@ void Manager::viewHistory() const
 {
     if (history.displayHistory() == false)
     {
-        cout << " No History is Availale";
-    };
+        cout << " No History is Available!" << endl;
+    }
 }
 void Manager::displayParcelRecords()
 {

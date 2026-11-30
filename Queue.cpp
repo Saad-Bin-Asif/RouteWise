@@ -76,6 +76,28 @@ bool CircularQueue::contains(int id)
         return true;
     return false;
 }
+bool CircularQueue::remove(int id)
+{
+    if (isEmpty())
+        return false;
+
+    int tempArr[QSIZE];
+    int n = 0;
+    bool found = false;
+
+    while (!isEmpty())
+    {
+        int curr = dequeue();
+        if (!found && curr == id)
+            found = true;
+        else
+            tempArr[n++] = curr;
+    }
+    for (int i = 0; i < n; i++)
+        enqueue(tempArr[i]);
+
+    return found;
+}
 // PRIORITY QUEUE
 
 PriorityQueue::PriorityQueue()
@@ -189,4 +211,44 @@ int PriorityQueue::dequeue()
         index = largest;
     }
     return id;
+}
+bool PriorityQueue::remove(int id)
+{
+    int idx = -1;
+    for (int i = 0; i < count; i++)
+    {
+        if (arr[i].ID == id)
+        {
+            idx = i;
+            break;
+        }
+    }
+    if (idx == -1)
+        return false;
+
+    count--;
+    if (idx == count)
+        return true;
+
+    arr[idx] = arr[count];
+    while (idx > 0 && hasHigerPriority(arr[idx], arr[(idx - 1) / 2]))
+    {
+        swap(arr[idx], arr[(idx - 1) / 2]);
+        idx = (idx - 1) / 2;
+    }
+    while (true)
+    {
+        int largest = idx;
+        int left = 2 * idx + 1;
+        int right = 2 * idx + 2;
+        if (left < count && hasHigerPriority(arr[left], arr[largest]))
+            largest = left;
+        if (right < count && hasHigerPriority(arr[right], arr[largest]))
+            largest = right;
+        if (largest == idx)
+            break;
+        swap(arr[idx], arr[largest]);
+        idx = largest;
+    }
+    return true;
 }

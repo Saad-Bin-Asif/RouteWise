@@ -6,7 +6,7 @@
 [![Language](https://img.shields.io/badge/Language-C%2B%2B11-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](https://isocpp.org/)
 [![Course](https://img.shields.io/badge/Course-CL2001%20Data%20Structures-2EA44F?style=for-the-badge)](https://www.nu.edu.pk/)
 [![STL Free](https://img.shields.io/badge/STL%20Containers-0%25%20(100%25%20Custom)-DC3545?style=for-the-badge)](#)
-[![Status](https://img.shields.io/badge/Build-Work_In_Progress-success?style=for-the-badge)](#)
+[![Status](https://img.shields.io/badge/Build-Complete-success?style=for-the-badge)](#)
 
 *An integrated, zero-STL console-based courier logistics and urban route-optimization engine built from scratch using custom linear, hierarchical, hash-based, and graph data structures.*
 
@@ -77,7 +77,7 @@
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/Saad-Bin-Asif/RouteWise.git
+git clone https://github.com/<your-username>/RouteWise.git
 cd RouteWise
 ```
 
@@ -124,12 +124,12 @@ Use the dataset below during evaluation to test traversal, shortest-path routing
 
 ## ⚡ Time Complexity Analysis
 
-Let N = total parcels, V = number of city locations (vertices), and E = number of road connections (edges).
+Let $N$ = total parcels, $V$ = number of city locations (vertices), and $E$ = number of road connections (edges).
 
 | Operation | Underlying Structure / Algorithm | Average Time | Worst Time | Space |
 | :--- | :--- | :---: | :---: | :---: |
-| **Parcel Lookup / Insert / Delete** | Hash Table (Open Addressing) | O(1) | O(N) | O(N) |
-| **Enqueue / Dequeue Normal Parcel** | Circular Queue | O(1) | O(1) | O(N) |
+| **Parcel Lookup / Insert / Delete** | Hash Table (Open Addressing) | $O(1)$ | $O(N)$ | $O(N)$ |
+| **Enqueue / Dequeue Normal Parcel** | Circular Queue | $O(1)$ | $O(1)$ | $O(N)$ |
 | **Schedule / Dispatch Urgent Parcel** | Binary Max-Heap | $O(\log N)$ | $O(\log N)$ | $O(N)$ |
 | **Append / Remove History Record** | Linked List | $O(1)$ / $O(N)$ | $O(N)$ | $O(N)$ |
 | **Undo Last Status Change** | Custom Stack | $O(1)$ | $O(1)$ | $O(N)$ |

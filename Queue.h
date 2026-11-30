@@ -11,6 +11,7 @@ class CircularQueue
 
 public:
     CircularQueue();
+    bool remove(int id);
     bool isEmpty();
     bool isFull();
     void enqueue(int id);
@@ -30,6 +31,7 @@ class PriorityQueue
     int orderCounter;
     public:
     PriorityQueue();
+    bool remove(int id);
     bool isEmpty();
     bool isFull();
     void enqueue(int id,int p);

@@ -24,16 +24,21 @@ class Manager
     CustomerList customers;
 
 public:
+    // === MODULE 1 & 2 : HEASH TABLE---HEAP(NORMAL--PRIORITY QUEUE)
     void registerCustomer();
+    bool isTrackingIDExists(int id);
     void addParcel(Parcel *p);
     void dispatchParcel();
     void cancelParcel(int id);
     void searchParcel(int id);
+    // ===MODULE 3: DELIVERY HISTORY AND UNDO===
     void UndoAction();
     void viewHistory() const;
+    // ===MODULE 4: PARCEL SEARCH TREES ===
     void displayParcelRecords();
     void searchInTrees();
     void compareBSTandAVL();
+    // ====MODULE 5: CITY DELIVERY NETWORK ===
     void addCityLocation(const string &name);
     void addCityRoad(const string &src, const string &dest, int weight, bool bidirectional = true);
     void displayCityNetwork() const;

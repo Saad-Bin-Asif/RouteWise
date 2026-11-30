@@ -106,7 +106,7 @@ void NetworkExploration::DFS(const CityNetwork &network, const string &startLoca
 }
 
 // ==== DESTINATION REACHABILITY CHECK ====
-void NetworkExploration::checkReachability(const CityNetwork &network, const string &src, const string &dest)
+bool NetworkExploration::checkReachability(const CityNetwork &network, const string &src, const string &dest)
 {
     int srcIdx = network.getIndex(src);
     int destIdx = network.getIndex(dest);
@@ -114,13 +114,13 @@ void NetworkExploration::checkReachability(const CityNetwork &network, const str
     if (srcIdx == -1 || destIdx == -1)
     {
         cout << " Invalid source or destination location!" << endl;
-        return;
+        return false;
     }
 
     if (srcIdx == destIdx)
     {
         cout << " Destination '" << dest << "' is reachable from '" << src << "' (Same Location)." << endl;
-        return;
+        return true;
     }
 
     int n = network.getLocationCount();
@@ -138,7 +138,7 @@ void NetworkExploration::checkReachability(const CityNetwork &network, const str
     while (front < rear)
     {
         int curr = queueArr[front++];
-        if (curr == destIdx) // DESTINATION FOUND
+        if (curr == destIdx)
         {
             reachable = true;
             break;
@@ -164,4 +164,5 @@ void NetworkExploration::checkReachability(const CityNetwork &network, const str
 
     delete[] visited;
     delete[] queueArr;
+    return reachable;
 }
