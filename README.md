@@ -124,12 +124,12 @@ Use the dataset below during evaluation to test traversal, shortest-path routing
 
 ## ⚡ Time Complexity Analysis
 
-Let $N$ = total parcels, $V$ = number of city locations (vertices), and $E$ = number of road connections (edges).
+Let N = total parcels, V = number of city locations (vertices), and E = number of road connections (edges).
 
 | Operation | Underlying Structure / Algorithm | Average Time | Worst Time | Space |
 | :--- | :--- | :---: | :---: | :---: |
-| **Parcel Lookup / Insert / Delete** | Hash Table (Open Addressing) | $O(1)$ | $O(N)$ | $O(N)$ |
-| **Enqueue / Dequeue Normal Parcel** | Circular Queue | $O(1)$ | $O(1)$ | $O(N)$ |
+| **Parcel Lookup / Insert / Delete** | Hash Table (Open Addressing) | O(1) | O(N) | O(N) |
+| **Enqueue / Dequeue Normal Parcel** | Circular Queue | O(1) | O(1) | O(N) |
 | **Schedule / Dispatch Urgent Parcel** | Binary Max-Heap | $O(\log N)$ | $O(\log N)$ | $O(N)$ |
 | **Append / Remove History Record** | Linked List | $O(1)$ / $O(N)$ | $O(N)$ | $O(N)$ |
 | **Undo Last Status Change** | Custom Stack | $O(1)$ | $O(1)$ | $O(N)$ |
